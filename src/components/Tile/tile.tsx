@@ -65,7 +65,7 @@ export function TileInfo({ tile, game, onUnlock, pos, upgrade, close }: tile) {
                             {prod && (
                                 <>
                                     <h3>Production</h3>
-                                    <p><span>{prod.amt}</span> {prod.prod.substring(0, 1).toUpperCase() + prod.prod.substring(1, prod.prod.length)} / second</p>
+                                    <p><span>{formatMoney(prod.amt)}</span> {prod.prod.substring(0, 1).toUpperCase() + prod.prod.substring(1, prod.prod.length)} / second</p>
                                 </>
                             )}
                             {upCost && (

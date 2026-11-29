@@ -75,8 +75,8 @@ export function TileInfo({ tile, game, onUnlock, pos, upgrade, close }: tile) {
                                    <h3>▼ Upgrade Cost</h3>
                                 </summary>
                                 <p>Money: ${formatMoney(upCost.money)}</p>
-                                <p>People: ${formatNumber(upCost.people)}</p>
-                                <p>Guards: ${formatNumber(upCost.guards)}</p>
+                                <p>People: {formatNumber(upCost.people)}</p>
+                                <p>Guards: {formatNumber(upCost.guards)}</p>
                             </details>
                             <button onClick={upgrade}>Upgrade</button>
                             </>

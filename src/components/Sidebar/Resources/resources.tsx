@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import type { game } from "../../../types/game";
 import "./resources.css"
 import { formatMoney, formatNumber } from "../../../utils/formatter";
+import { getInstantaneousRes } from "../../../utils/prod";
 interface Resources{
     game:game
 }
@@ -28,13 +29,13 @@ export function Resources({game}: Resources){
             if(bounds.left<0||bounds.top<0||bounds.right>window.innerWidth||bounds.bottom>window.innerHeight)
                 setPosition({x:155,y:window.innerHeight/2})
         }
-    
+    const res = getInstantaneousRes(game)
     return(
         <div className="resources" style={{left:position.x, top:position.y}} onPointerDown={handleClickToDrag} onPointerUp={handleClickOff} onPointerMove={handleDrag}>
             <h2>Resources</h2>
-            <p>Wood:<span>{formatMoney(game.resources.wood)}</span></p>
-            <p>Stone:<span>{formatMoney(game.resources.stone)}</span></p>
-            <p>Fish:<span>{formatNumber(game.resources.fish)}</span></p>
+            <p>Wood:<span>{formatMoney(game.resources.wood)} ({res.wood}/second)</span></p>
+            <p>Stone:<span>{formatMoney(game.resources.stone)} ({res.stone}/second)</span></p>
+            <p>Fish:<span>{formatNumber(game.resources.fish)} ({res.fish}/second)</span></p>
         </div>
     )
 }

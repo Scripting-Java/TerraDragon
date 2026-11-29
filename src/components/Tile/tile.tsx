@@ -1,7 +1,7 @@
 import type { Tile, game } from "../../types/game";
 import { formatMoney, formatNumber } from "../../utils/formatter";
-import {getSpecificProd } from "../../utils/prod";
-import { getTileCost, checkAdjacency } from "../../utils/unlockTile";
+import { getSpecificProd, getSpecificRes } from "../../utils/prod";
+import { getTileCost, checkAdjacency } from "../../utils/tiles/unlockTile";
 import "./tile.css"
 interface tile {
     tile: Tile,
@@ -9,13 +9,14 @@ interface tile {
     onUnlock: () => void,
     pos: { x: number, y: number },
     upgrade: () => void,
-    close: ()=>void
+    close: () => void
 }
 
-export function TileInfo({ tile, game, onUnlock, pos, upgrade,close }: tile) {
+export function TileInfo({ tile, game, onUnlock, pos, upgrade, close }: tile) {
     const cost = getTileCost(tile)
     const adjacent = checkAdjacency(tile, game.tiles)
     const prod = getSpecificProd(tile)
+    const res = getSpecificRes(tile)
     return (
         <div className="tileInfo" style={{ left: pos.x, top: pos.y }}>
             <h2>Tile Info:</h2>
@@ -47,17 +48,25 @@ export function TileInfo({ tile, game, onUnlock, pos, upgrade,close }: tile) {
                         </>
                     )}
                     {tile.resource && <p>Resource: {tile.resource}</p>}
+                    {res &&(
+                        (
+                            <>
+                                <h3>Production</h3>
+                                <p><span>{res.amt}</span> {res.res.substring(0, 1).toUpperCase() + res.res.substring(1, res.res.length)} / second</p>
+                            </>
+                        )
+                    )}
                     {tile.boost && <p>Boost: {tile.boost}</p>}
                     {tile.building && tile.building != "townHall" && (
-                    <>
-                    {prod&&(
-                    <>
-                    <h3>Production</h3>
-                    <p><span>{prod.amt}</span> {prod.prod.substring(0,1).toUpperCase()+prod.prod.substring(1,prod.prod.length)} / second</p>
-                    </>
-                    )}
-                    <button onClick={upgrade}>Upgrade</button>
-                    </>
+                        <>
+                            {prod && (
+                                <>
+                                    <h3>Production</h3>
+                                    <p><span>{prod.amt}</span> {prod.prod.substring(0, 1).toUpperCase() + prod.prod.substring(1, prod.prod.length)} / second</p>
+                                </>
+                            )}
+                            <button onClick={upgrade}>Upgrade</button>
+                        </>
                     )}
                 </>
             )}

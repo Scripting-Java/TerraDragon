@@ -3,9 +3,9 @@ import './App.css'
 import { Map } from './components/Map/map'
 import type { Tile, game } from './types/game'
 import { starting } from './utils/init'
-import { getVisibleTiles } from './utils/getVisibleTiles'
-import { unlockTile } from './utils/unlockTile'
-import { getTiles } from './utils/tileGenerator'
+import { getVisibleTiles } from './utils/tiles/getVisibleTiles'
+import { unlockTile } from './utils/tiles/unlockTile'
+import { getTiles } from './utils/tiles/tileGenerator'
 import { Sidebar } from './components/Sidebar/Sidebar/sidebar'
 import { TileInfo } from './components/Tile/tile'
 import { getProd } from './utils/prod'
@@ -51,10 +51,8 @@ function App() {
 
   return (
     <div>
-      <p>Tier:{tier}</p>
       <Sidebar game={game}></Sidebar>
       <Map tiles={getVisibleTiles(game.tiles)} tier={tier} onSelect={setSelected} selected={selected} tilePos={setTilePos}></Map>
-
       {selected && (
         <TileInfo tile={selected} game={game} onUnlock={handleUnlock} pos={tilePos} upgrade={handleUpgrade} close={() => setSelected(null)}></TileInfo>
       )}

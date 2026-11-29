@@ -1,4 +1,4 @@
-import type { game, Tile } from "../types/game"
+import type { game, Tile } from "../../types/game"
 
 function getDist(x: number, y: number) {
     return Math.abs(x) + Math.abs(y)

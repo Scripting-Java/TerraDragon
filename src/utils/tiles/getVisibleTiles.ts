@@ -1,4 +1,4 @@
-import type { Tile } from "../types/game";
+import type { Tile } from "../../types/game";
 import { checkAdjacency } from "./unlockTile";
 
 export function getVisibleTiles(tiles: Tile[]) {

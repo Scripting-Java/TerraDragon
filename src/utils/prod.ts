@@ -48,3 +48,16 @@ export function getSpecificProd(tile:Tile):specificProd|null{
         return{prod:"people",amt:prod.people}
     return null
 }
+
+export function getInstantaneousProd(game:game){
+    let money = 0
+    let people = 0 
+    let guards = 0
+    for(const tile of game.tiles){
+        const prod = getBuildingProd(tile)
+        money+=prod.money
+        people+=prod.people
+        guards+=prod.guards        
+    }
+    return{money,people,guards}
+}

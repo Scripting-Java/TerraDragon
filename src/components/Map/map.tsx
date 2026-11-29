@@ -23,9 +23,7 @@ export function Map({ tiles, tier, onSelect,selected, tilePos }: map) {
                         
                         <div className="displayInfo">
                         <p>{tile.building}</p>
-                        <p>Id: {tile.id}</p>
-                        <p>Position: ({tile.x},{tile.y})</p>
-                        <p>Tile: {tile.type}</p>
+                        <p>{tile.type} tile </p>
                     </div>
                 </div>
             ))}

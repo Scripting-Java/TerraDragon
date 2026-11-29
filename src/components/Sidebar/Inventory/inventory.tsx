@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import type { game } from "../../../types/game";
 import "./inventory.css"
 import { formatMoney, formatNumber } from "../../../utils/formatter";
-import { getProd } from "../../../utils/prod";
+import { getInstantaneousProd, getProd } from "../../../utils/prod";
 interface inventory{
     game:game
 }
@@ -30,13 +30,13 @@ export function Inventory({game}:inventory){
         if(bounds.left<0||bounds.top<0||bounds.right>window.innerWidth||bounds.bottom>window.innerHeight)
             setPosition({x:155,y:window.innerHeight/2})
     }
-
+    const instProd = getInstantaneousProd(game)
     return(
         <div className="inventory" style={{left:position.x, top:position.y}} onPointerDown={handleClickToDrag} onPointerUp={handleClickOff} onPointerMove={handleDrag}>
             <h2>Inventory</h2>
-            <p>Money:$<span>{formatMoney(game.money)}</span></p>
-            <p>People:<span>{formatNumber(game.people)}</span></p>
-            <p>Guards: <span>{formatNumber(game.guards)}</span></p>
+            <p>Money:$<span>{formatMoney(game.money)} (${instProd.money}/second)</span></p>
+            <p>People:<span>{formatNumber(game.people)} ({instProd.people}/second)</span></p>
+            <p>Guards: <span>{formatNumber(game.guards)} ({instProd.guards}/second)</span></p>
         </div>  
     )
 }

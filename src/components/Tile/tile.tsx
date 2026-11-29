@@ -8,16 +8,18 @@ interface tile {
     game: game,
     onUnlock: () => void,
     pos: { x: number, y: number },
-    upgrade: () => void
+    upgrade: () => void,
+    close: ()=>void
 }
 
-export function TileInfo({ tile, game, onUnlock, pos, upgrade }: tile) {
+export function TileInfo({ tile, game, onUnlock, pos, upgrade,close }: tile) {
     const cost = getTileCost(tile)
     const adjacent = checkAdjacency(tile, game.tiles)
     const prod = getSpecificProd(tile)
     return (
         <div className="tileInfo" style={{ left: pos.x, top: pos.y }}>
             <h2>Tile Info:</h2>
+            <button className="X" onClick={close}></button>
             {!tile.unlocked ? (
                 <>
                     <h3 className="bg">Locked </h3>

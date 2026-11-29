@@ -64,3 +64,10 @@
     border-radius: 20px;
     color:white;
 }
+
+.X{
+    background-color: rgb(241, 123, 123);
+    position:absolute;
+    top:5px;
+    right:5px;
+}

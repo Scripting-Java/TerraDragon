@@ -1,11 +1,6 @@
 import type { game, Tile } from "../types/game";
 export type prodType = "money"|"people"|"guards"
 
-interface prod{
-    money:number,
-    people:number,
-    guards:number
-}
 interface specificProd{
     prod:prodType,
     amt:number

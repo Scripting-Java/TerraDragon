@@ -49,7 +49,7 @@ function App() {
       <Map tiles={getVisibleTiles(game.tiles)} tier={tier} onSelect={setSelected} selected={selected} tilePos={setTilePos}></Map>
 
       {selected && (
-        <TileInfo tile={selected} game={game} onUnlock={handleUnlock} pos={tilePos} upgrade={handleUpgrade}></TileInfo>
+        <TileInfo tile={selected} game={game} onUnlock={handleUnlock} pos={tilePos} upgrade={handleUpgrade} close={()=>setSelected(null)}></TileInfo>
       )}
     </div>
   )

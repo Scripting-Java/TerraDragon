@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import type { game } from "../../../types/game";
 import "./inventory.css"
 import { formatMoney, formatNumber } from "../../../utils/formatter";
-import { getInstantaneousProd, getProd } from "../../../utils/prod";
+import { getInstantaneousProd } from "../../../utils/prod";
 interface inventory{
     game:game
 }

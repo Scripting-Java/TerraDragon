@@ -40,7 +40,6 @@ export function checkAdjacency(tile:Tile,tiles:Tile[]){
     let adjacent=false
     for (const tempTile of tiles) {
         if(!tempTile.unlocked) continue
-
         if (tile.x + 1 === tempTile.x && tile.y === tempTile.y)
             adjacent = true
         if (tile.x - 1 === tempTile.x && tile.y === tempTile.y)

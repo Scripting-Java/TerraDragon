@@ -1,4 +1,4 @@
-import { useState,useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import { Map } from './components/Map/map'
 import type { Tile, game } from './types/game'
@@ -15,30 +15,37 @@ function App() {
   const [tier, setTier] = useState(2)
   const [selected, setSelected] = useState<Tile | null>(null)
   const [game, setGame] = useState<game>({ ...starting, tiles: getTiles(2, 1, starting.tiles) })
-  const[tilePos, setTilePos] = useState({x:0,y:0})
+  const [tilePos, setTilePos] = useState({ x: 0, y: 0 })
+  
   function handleUnlock() {
     if (!selected)
       return
     const next = unlockTile(selected, game)
     if (next) {
+      const tileTier = Math.max(Math.abs(selected.x), Math.abs(selected.y))
+      if (tileTier >= tier) {
+        const newTier = tier+1
+        setTier(newTier)
+        next.tiles = getTiles(newTier,tier,next.tiles)
+        }
       setGame(next)
       setSelected(next.tiles.find(prev => prev.id === selected.id) ?? null)
     }
   }
 
-  function handleUpgrade(){
-    if(!selected)
+  function handleUpgrade() {
+    if (!selected)
       return
-    const next = upgradeBuilding(selected,game)
+    const next = upgradeBuilding(selected, game)
     setGame(next)
-    setSelected(next.tiles.find(prev=>prev.id===selected.id)?? null)
+    setSelected(next.tiles.find(prev => prev.id === selected.id) ?? null)
   }
 
-  useEffect(()=>{
-    const interval = setInterval(()=>{
-      setGame(prev=>getProd(prev))
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setGame(prev => getProd(prev))
     }, 1000)
-    return ()=>clearInterval(interval)
+    return () => clearInterval(interval)
   }, [])
 
 
@@ -49,7 +56,7 @@ function App() {
       <Map tiles={getVisibleTiles(game.tiles)} tier={tier} onSelect={setSelected} selected={selected} tilePos={setTilePos}></Map>
 
       {selected && (
-        <TileInfo tile={selected} game={game} onUnlock={handleUnlock} pos={tilePos} upgrade={handleUpgrade} close={()=>setSelected(null)}></TileInfo>
+        <TileInfo tile={selected} game={game} onUnlock={handleUnlock} pos={tilePos} upgrade={handleUpgrade} close={() => setSelected(null)}></TileInfo>
       )}
     </div>
   )

@@ -64,7 +64,7 @@ function App() {
 
   return (
     <div>
-      <Sidebar game={game} selected={selected} build={handleBuild}></Sidebar>
+      <Sidebar game={game} selected={selected} build={handleBuild} buildPanPos={tilePos}></Sidebar>
       <Map tiles={getVisibleTiles(game.tiles)} tier={tier} onSelect={setSelected} selected={selected} tilePos={setTilePos}></Map>
       {selected && (
         <TileInfo tile={selected} game={game} onUnlock={handleUnlock} pos={tilePos} upgrade={handleUpgrade} close={() => setSelected(null)}></TileInfo>

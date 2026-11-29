@@ -6,15 +6,16 @@ interface tile {
     tile: Tile,
     game: game,
     onUnlock: () => void,
-    pos: {x:number,y:number}
+    pos: { x: number, y: number },
+    upgrade: () => void
 }
 
-export function TileInfo({ tile, game, onUnlock, pos }: tile) {
+export function TileInfo({ tile, game, onUnlock, pos, upgrade }: tile) {
     const cost = getTileCost(tile)
     const adjacent = checkAdjacency(tile, game.tiles)
 
     return (
-        <div className="tileInfo" style={{left:pos.x,top:pos.y}}>
+        <div className="tileInfo" style={{ left: pos.x, top: pos.y }}>
             <h2>Tile Info:</h2>
             {!tile.unlocked ? (
                 <>
@@ -36,9 +37,17 @@ export function TileInfo({ tile, game, onUnlock, pos }: tile) {
                 <>
                     <h3 className="bg">Unlocked</h3>
                     <h3>{tile.type.substring(0, 1).toUpperCase() + tile.type.substring(1, tile.type.length)} Tile</h3>
-                    {tile.building && <p>Building: {tile.building.substring(0,1).toUpperCase()+tile.building.substring(1,tile.building.length)}</p>}
+                    {tile.building && (
+                        <>
+                            <p>Building: {tile.building.substring(0, 1).toUpperCase() + tile.building.substring(1, tile.building.length)}</p>
+                            <p>Level: {tile.buildingLevel}</p>
+                        </>
+                    )}
                     {tile.resource && <p>Resource: {tile.resource}</p>}
                     {tile.boost && <p>Boost: {tile.boost}</p>}
+                    {tile.building && tile.building != "townHall" && (
+                        <button onClick={upgrade}>Upgrade</button>
+                    )}
                 </>
             )}
         </div>

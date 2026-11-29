@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 import { Map } from './components/Map/map'
-import type { Tile, game } from './types/game'
+import type { Tile, buildingType, game } from './types/game'
 import { starting } from './utils/init'
 import { getVisibleTiles } from './utils/tiles/getVisibleTiles'
 import { unlockTile } from './utils/tiles/unlockTile'
@@ -10,6 +10,7 @@ import { Sidebar } from './components/Sidebar/Sidebar/sidebar'
 import { TileInfo } from './components/Tile/tile'
 import { getProd } from './utils/prod'
 import { upgradeBuilding } from './utils/upgrade'
+import { build } from './utils/build'
 
 function App() {
   const [tier, setTier] = useState(2)
@@ -41,6 +42,18 @@ function App() {
     setSelected(next.tiles.find(prev => prev.id === selected.id) ?? null)
   }
 
+  function handleBuild(building:buildingType){
+    if(!selected)
+      return
+    const built = build(selected,building,game)
+    setGame(built)
+    const tile = built.tiles.find(prev=>prev.id===selected.id)
+    if(tile)
+      setSelected(tile)
+    else
+      setSelected(null)
+  }
+
   useEffect(() => {
     const interval = setInterval(() => {
       setGame(prev => getProd(prev))
@@ -51,7 +64,7 @@ function App() {
 
   return (
     <div>
-      <Sidebar game={game}></Sidebar>
+      <Sidebar game={game} selected={selected} build={handleBuild}></Sidebar>
       <Map tiles={getVisibleTiles(game.tiles)} tier={tier} onSelect={setSelected} selected={selected} tilePos={setTilePos}></Map>
       {selected && (
         <TileInfo tile={selected} game={game} onUnlock={handleUnlock} pos={tilePos} upgrade={handleUpgrade} close={() => setSelected(null)}></TileInfo>

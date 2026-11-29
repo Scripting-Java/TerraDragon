@@ -1,16 +1,19 @@
 import { useState } from "react";
-import type { game } from "../../../types/game";
+import type { buildingType, game, Tile } from "../../../types/game";
 import { Resources } from "../Resources/resources";
 import "./sidebar.css"
 import { Inventory } from "../Inventory/inventory";
+import { Buildings } from "../Buildings/building";
 
 interface Sidebar {
-    game: game
+    game: game,
+    selected: Tile|null
+    build:(building:buildingType)=>void
 }
 
-export function Sidebar({ game }: Sidebar) {
+export function Sidebar({ game, selected,build }: Sidebar) {
     const [panel, setPanel] = useState<string | null>(null)
-    function togglePanel(name:("inventory"|"resources")){
+    function togglePanel(name:("inventory"|"resources"|"buildings")){
         if(name===panel)
             setPanel(null)
         else
@@ -21,12 +24,12 @@ export function Sidebar({ game }: Sidebar) {
             <div className="sidebar">
                 <button onClick={()=>togglePanel("inventory")}>Inventory</button>
                 <button onClick={()=>togglePanel("resources")}>Resources</button>
-                <button>Buildings</button>
+                <button onClick={()=>togglePanel("buildings")}>Buildings</button>
                 <button>Dragon</button>
             </div>
             {panel==="inventory" && <Inventory game={game}></Inventory>}
             {panel==="resources" && <Resources game={game}></Resources>}
-
+            {panel==="buildings"&&<Buildings game={game} selected={selected} build={build}></Buildings>}
         </div>
     )
 } 

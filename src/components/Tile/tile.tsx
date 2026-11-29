@@ -1,8 +1,8 @@
-import type { Tile, game } from "../../types/game";
+import type { Tile, buildingType, game } from "../../types/game";
 import { formatMoney, formatNumber } from "../../utils/formatter";
 import { getSpecificProd, getSpecificRes } from "../../utils/prod";
 import { getTileCost, checkAdjacency } from "../../utils/tiles/unlockTile";
-import { canUpgrade, getUpgradeCost } from "../../utils/upgrade";
+import { getUpgradeCost } from "../../utils/upgrade";
 import "./tile.css"
 interface tile {
     tile: Tile,
@@ -13,13 +13,12 @@ interface tile {
     close: () => void
 }
 
-export function TileInfo({ tile, game, onUnlock, pos, upgrade, close }: tile) {
+export function TileInfo({ tile, game, onUnlock, pos, upgrade, close}: tile) {
     const cost = getTileCost(tile)
     const adjacent = checkAdjacency(tile, game.tiles)
     const prod = getSpecificProd(tile)
     const res = getSpecificRes(tile)
     const upCost = getUpgradeCost(tile)
-    const afford = canUpgrade(tile, game)
     return (
         <div className="tileInfo" style={{ left: pos.x, top: pos.y }}>
             <h2>Tile Info:</h2>

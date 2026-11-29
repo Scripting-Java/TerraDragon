@@ -34,9 +34,9 @@ export function Inventory({game}:inventory){
     return(
         <div className="inventory" style={{left:position.x, top:position.y}} onPointerDown={handleClickToDrag} onPointerUp={handleClickOff} onPointerMove={handleDrag}>
             <h2>Inventory</h2>
-            <p>Money:$<span>{formatMoney(game.money)} (${instProd.money}/second)</span></p>
-            <p>People:<span>{formatNumber(game.people)} ({instProd.people}/second)</span></p>
-            <p>Guards: <span>{formatNumber(game.guards)} ({instProd.guards}/second)</span></p>
+            <p>Money:$<span>{formatMoney(game.money)} (${formatMoney(instProd.money)}/second)</span></p>
+            <p>People:<span>{formatNumber(game.people)} ({formatNumber(instProd.people)}/second)</span></p>
+            <p>Guards: <span>{formatNumber(game.guards)} ({formatNumber(instProd.guards)}/second)</span></p>
         </div>  
     )
 }

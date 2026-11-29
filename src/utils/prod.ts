@@ -1,4 +1,5 @@
 import type { game, Tile } from "../types/game";
+import { getBoosts } from "./boost";
 export type prodType = "money"|"people"|"guards"
 export type resType = "wood"|"stone"|"fish"
 
@@ -44,6 +45,7 @@ export function getProd(game:game):game{
     let wood = 0
     let stone = 0
     let fish = 0
+    const boost = getBoosts(game.tiles)
     for(const tile of game.tiles){
         const prod = getBuildingProd(tile)
         money+=prod.money
@@ -54,6 +56,12 @@ export function getProd(game:game):game{
         stone+=res.stone
         fish+=res.fish
     }
+    money*=boost.money
+    people*=boost.people
+    guards*=boost.guards
+    wood*=boost.wood
+    stone*=boost.stone
+    fish*=boost.fish
     return{...game,money:game.money+money, people:game.people+people,guards:game.guards+guards, resources:{wood:game.resources.wood+wood,stone:game.resources.stone+stone,fish:game.resources.fish+fish}}
 }
 
@@ -80,6 +88,7 @@ export function getSpecificRes(tile:Tile):specificRes|null{
 }
 
 export function getInstantaneousProd(game:game){
+    const boost = getBoosts(game.tiles)
     let money = 0
     let people = 0 
     let guards = 0
@@ -89,10 +98,14 @@ export function getInstantaneousProd(game:game){
         people+=prod.people
         guards+=prod.guards        
     }
+    money*=boost.money
+    people*=boost.people
+    guards*=boost.guards
     return{money,people,guards}
 }
 
 export function getInstantaneousRes(game:game){
+    const boost = getBoosts(game.tiles)
     let wood = 0
     let stone = 0
     let fish = 0
@@ -102,5 +115,8 @@ export function getInstantaneousRes(game:game){
         stone+=res.stone
         fish+=res.fish
     }
+    wood*=boost.wood
+    stone*=boost.stone
+    fish*=boost.fish    
     return{wood,stone,fish}
 }

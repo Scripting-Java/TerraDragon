@@ -8,7 +8,7 @@ import { unlockTile } from './utils/unlockTile'
 import { getTiles } from './utils/tileGenerator'
 import { Sidebar } from './components/Sidebar/Sidebar/sidebar'
 import { TileInfo } from './components/Tile/tile'
-import { getProduction } from './utils/prod'
+import { getProd } from './utils/prod'
 import { upgradeBuilding } from './utils/upgrade'
 
 function App() {
@@ -36,7 +36,7 @@ function App() {
 
   useEffect(()=>{
     const interval = setInterval(()=>{
-      setGame(prev=>getProduction(prev))
+      setGame(prev=>getProd(prev))
     }, 1000)
     return ()=>clearInterval(interval)
   }, [])

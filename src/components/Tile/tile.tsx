@@ -1,5 +1,6 @@
 import type { Tile, game } from "../../types/game";
 import { formatMoney, formatNumber } from "../../utils/formatter";
+import {getSpecificProd } from "../../utils/prod";
 import { getTileCost, checkAdjacency } from "../../utils/unlockTile";
 import "./tile.css"
 interface tile {
@@ -13,7 +14,7 @@ interface tile {
 export function TileInfo({ tile, game, onUnlock, pos, upgrade }: tile) {
     const cost = getTileCost(tile)
     const adjacent = checkAdjacency(tile, game.tiles)
-
+    const prod = getSpecificProd(tile)
     return (
         <div className="tileInfo" style={{ left: pos.x, top: pos.y }}>
             <h2>Tile Info:</h2>
@@ -46,7 +47,15 @@ export function TileInfo({ tile, game, onUnlock, pos, upgrade }: tile) {
                     {tile.resource && <p>Resource: {tile.resource}</p>}
                     {tile.boost && <p>Boost: {tile.boost}</p>}
                     {tile.building && tile.building != "townHall" && (
-                        <button onClick={upgrade}>Upgrade</button>
+                    <>
+                    {prod&&(
+                    <>
+                    <h3>Production</h3>
+                    <p><span>{prod.amt}</span> {prod.prod.substring(0,1).toUpperCase()+prod.prod.substring(1,prod.prod.length)} / second</p>
+                    </>
+                    )}
+                    <button onClick={upgrade}>Upgrade</button>
+                    </>
                     )}
                 </>
             )}

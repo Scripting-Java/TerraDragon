@@ -1,4 +1,5 @@
 import type { game } from "../types/game";
+import { egg } from "./dragon";
 import { tiles } from "./world";
 
 export const starting: game = {
@@ -10,5 +11,6 @@ export const starting: game = {
         wood:0,
         stone:0,
         fish:0
-    }
+    },
+    dragon:egg
 }

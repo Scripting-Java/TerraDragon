@@ -1,3 +1,5 @@
+import type { dragon } from "../utils/dragon"
+
 export type tileType = "plains"|"resource"|"boost"
 export type boostType = "statue"|"relic"
 export  const boostTypeArray: boostType[] = ["statue","relic"]
@@ -27,4 +29,5 @@ export interface game{
     people:number,
     guards:number,
     resources:resourceCarrier
+    dragon:dragon
 }

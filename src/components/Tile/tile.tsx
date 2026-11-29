@@ -1,4 +1,4 @@
-import type { Tile, buildingType, game } from "../../types/game";
+import type { Tile, game } from "../../types/game";
 import { formatMoney, formatNumber } from "../../utils/formatter";
 import { getSpecificProd, getSpecificRes } from "../../utils/prod";
 import { getTileCost, checkAdjacency } from "../../utils/tiles/unlockTile";

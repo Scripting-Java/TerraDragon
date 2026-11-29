@@ -9,10 +9,11 @@ interface Sidebar {
     game: game,
     selected: Tile|null,
     build:(building:buildingType)=>void,
-    buildPanPos:{x:number,y:number}
+    buildPanPos:{x:number,y:number},
+    dragon:()=>void
 }
 
-export function Sidebar({ game, selected,build,buildPanPos }: Sidebar) {
+export function Sidebar({ game, selected,build,buildPanPos,dragon }: Sidebar) {
     const [panel, setPanel] = useState<string | null>(null)
     function togglePanel(name:("inventory"|"resources"|"buildings")){
         if(name===panel)
@@ -26,7 +27,7 @@ export function Sidebar({ game, selected,build,buildPanPos }: Sidebar) {
                 <button onClick={()=>togglePanel("inventory")}>Inventory</button>
                 <button onClick={()=>togglePanel("resources")}>Resources</button>
                 <button onClick={()=>togglePanel("buildings")}>Buildings</button>
-                <button>Dragon</button>
+                <button onClick={dragon}>Dragon</button>
             </div>
             {panel==="inventory" && <Inventory game={game}></Inventory>}
             {panel==="resources" && <Resources game={game}></Resources>}

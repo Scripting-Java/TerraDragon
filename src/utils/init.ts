@@ -4,9 +4,9 @@ import { tiles } from "./world";
 
 export const starting: game = {
     tiles: tiles,
-    money:100,
-    people:100,
-    guards:50,
+    money:10,
+    people:5,
+    guards:2,
     resources:{
         wood:0,
         stone:0,

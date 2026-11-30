@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Beau+Rivage&display=swap');
+.title{
+    font-family: "Beau Rivage";
+    font-size: 100px;
+    padding:50px;
+    background-color: #713d3d;
+    border: 15px solid #c49a4a;
+    border-radius: 15px;
+    margin-bottom: -100px;
+}

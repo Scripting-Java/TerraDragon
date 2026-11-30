@@ -64,6 +64,7 @@ function App() {
 
   return (
     <div>
+      <h1 className='title'>TerraDragon</h1>
       <Sidebar game={game} selected={selected} build={handleBuild} buildPanPos={tilePos}></Sidebar>
       <Map tiles={getVisibleTiles(game.tiles)} tier={tier} onSelect={setSelected} selected={selected} tilePos={setTilePos}></Map>
       {selected && (

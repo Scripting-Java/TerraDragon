@@ -1,0 +1,29 @@
+.dragonPanel{
+    position: fixed;
+    left:155px;
+    top:50%;
+    transform: translateY(-50%);
+    width:250px;
+    padding:15px;
+    background: #713d3d;
+    border: 5px solid #c49a4a;
+    border-radius: 12px;
+    color:white;
+    z-index: 100;
+    font-family: "Charm";
+}
+.dragonPanel p{
+    margin-bottom: 2px;
+}
+.dragonPanel h2, .dragonPanel h3{
+    margin-bottom: 8px;
+}
+
+.dragonPanel img{
+    width:120px;
+    height:120px;
+    border: 3px solid #c49a4a;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+}

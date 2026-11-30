@@ -54,11 +54,6 @@ function App() {
       setSelected(null)
   }
 
-  function dragon(){
-    const castle = game.tiles.find(tile=>tile.building==="townHall")!
-    setSelected(castle)
-  }
-
   useEffect(() => {
     const interval = setInterval(() => {
       setGame(prev => getProd(prev))
@@ -69,7 +64,7 @@ function App() {
 
   return (
     <div>
-      <Sidebar game={game} selected={selected} build={handleBuild} buildPanPos={tilePos} dragon={dragon}></Sidebar>
+      <Sidebar game={game} selected={selected} build={handleBuild} buildPanPos={tilePos}></Sidebar>
       <Map tiles={getVisibleTiles(game.tiles)} tier={tier} onSelect={setSelected} selected={selected} tilePos={setTilePos}></Map>
       {selected && (
         <TileInfo tile={selected} game={game} onUnlock={handleUnlock} pos={tilePos} upgrade={handleUpgrade} close={() => setSelected(null)}></TileInfo>

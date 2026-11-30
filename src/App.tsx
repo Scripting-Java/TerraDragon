@@ -11,6 +11,7 @@ import { TileInfo } from './components/Tile/tile'
 import { getProd } from './utils/prod'
 import { upgradeBuilding } from './utils/upgrade'
 import { build } from './utils/build'
+import { growDragon } from './utils/dragon'
 
 function App() {
   const [tier, setTier] = useState(2)
@@ -54,6 +55,9 @@ function App() {
       setSelected(null)
   }
 
+  function handleDragon(){
+    setGame(prev=>growDragon(prev))
+  }
   useEffect(() => {
     const interval = setInterval(() => {
       setGame(prev => getProd(prev))
@@ -65,7 +69,7 @@ function App() {
   return (
     <div>
       <h1 className='title'>TerraDragon</h1>
-      <Sidebar game={game} selected={selected} build={handleBuild} buildPanPos={tilePos}></Sidebar>
+      <Sidebar game={game} selected={selected} build={handleBuild} buildPanPos={tilePos} growDragon={handleDragon}></Sidebar>
       <Map tiles={getVisibleTiles(game.tiles)} tier={tier} onSelect={setSelected} selected={selected} tilePos={setTilePos}></Map>
       {selected && (
         <TileInfo tile={selected} game={game} onUnlock={handleUnlock} pos={tilePos} upgrade={handleUpgrade} close={() => setSelected(null)}></TileInfo>

@@ -1,3 +1,5 @@
+import type { game } from "../types/game"
+
 export type dragonGrowth = "egg" | "hatchling" | "young" | "adult"
 
 export interface dragon {
@@ -102,5 +104,52 @@ export const adult: dragon = {
         wood: 1.1,
         stone: 1.1,
         fish: 1.05
+    }
+}
+
+export function nextDragon(dragon:dragon):dragon|null{
+    if(dragon.growth==="egg")
+        return hatchling
+    if(dragon.growth==="hatchling")
+        return young
+    if(dragon.growth==="young")
+        return adult
+    if(dragon.growth==="adult")
+        return null
+    return null
+}
+
+export function canGrowDragon(game:game):boolean{
+    const next = nextDragon(game.dragon)
+    if(!next)
+        return false
+    const needs = next.needs
+    return(
+        game.resources.wood>=needs.wood&&
+        game.resources.stone>=needs.stone&&
+        game.resources.fish>=needs.fish&&
+        game.money>=needs.money&&
+        game.people>=needs.people&&
+        game.guards>=needs.guards
+    )
+}
+
+export function growDragon(game:game):game{
+    if(!canGrowDragon(game))
+        return game
+    const next = nextDragon(game.dragon)!
+    const needs = next.needs
+
+    return{
+        ...game,
+        money:game.money-needs.money,
+        people:game.people-needs.people,
+        guards:game.guards-needs.guards,
+        resources:{
+            wood:game.resources.wood-needs.wood,
+            stone:game.resources.stone-needs.stone,
+            fish:game.resources.fish-needs.fish
+        },
+        dragon:next    
     }
 }

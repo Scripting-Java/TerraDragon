@@ -16,8 +16,8 @@ interface tile {
 export function TileInfo({ tile, game, onUnlock, pos, upgrade, close}: tile) {
     const cost = getTileCost(tile)
     const adjacent = checkAdjacency(tile, game.tiles)
-    const prod = getSpecificProd(tile)
-    const res = getSpecificRes(tile)
+    const prod = getSpecificProd(tile,game)
+    const res = getSpecificRes(tile,game)
     const upCost = getUpgradeCost(tile)
     return (
         <div className="tileInfo" style={{ left: pos.x, top: pos.y }}>

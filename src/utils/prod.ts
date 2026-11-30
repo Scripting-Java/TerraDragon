@@ -17,12 +17,13 @@ export function getBuildingProd(tile:Tile){
     if(!tile.unlocked||!tile.building)
         return empty
     const level = tile.buildingLevel ?? 1
+    const mult = 1+0.12*(level-1)
     if(tile.building === "office")
-        return {money:level, people:0, guards:0}
+        return {money:mult, people:0, guards:0}
     if(tile.building==="house")
-        return{money:0,people:0.2*level,guards:0}
+        return{money:0,people:0.2*mult,guards:0}
     if(tile.building==="barracks")
-        return{money:0,people:0,guards:0.1*level}
+        return{money:0,people:0,guards:0.1*mult}
     return empty
 }
 
@@ -56,34 +57,36 @@ export function getProd(game:game):game{
         stone+=res.stone
         fish+=res.fish
     }
-    money*=boost.money
-    people*=boost.people
-    guards*=boost.guards
-    wood*=boost.wood
-    stone*=boost.stone
-    fish*=boost.fish
+    money*=boost.money*game.dragon.buffs.money
+    people*=boost.people*game.dragon.buffs.people
+    guards*=boost.guards*game.dragon.buffs.guards
+    wood*=boost.wood*game.dragon.buffs.wood
+    stone*=boost.stone*game.dragon.buffs.stone
+    fish*=boost.fish*game.dragon.buffs.fish
     return{...game,money:game.money+money, people:game.people+people,guards:game.guards+guards, resources:{wood:game.resources.wood+wood,stone:game.resources.stone+stone,fish:game.resources.fish+fish}}
 }
 
-export function getSpecificProd(tile:Tile):specificProd|null{
+export function getSpecificProd(tile:Tile, game:game):specificProd|null{
     const prod = getBuildingProd(tile)
+    const boost = getBoosts(game.tiles)
     if(prod.guards!=0)
-        return{prod:"guards",amt:prod.guards}
+        return{prod:"guards",amt:prod.guards*boost.guards*game.dragon.buffs.guards}
     if(prod.money!=0)
-        return{prod:"money",amt:prod.money}
+        return{prod:"money",amt:prod.money*boost.money*game.dragon.buffs.money}
     if(prod.people!=0)
-        return{prod:"people",amt:prod.people}
+        return{prod:"people",amt:prod.people*boost.people*game.dragon.buffs.people}
     return null
 }
 
-export function getSpecificRes(tile:Tile):specificRes|null{
+export function getSpecificRes(tile:Tile, game:game):specificRes|null{
     const res = getResourceProd(tile)
+    const boost = getBoosts(game.tiles)
     if(res.wood!=0)
-        return{res:"wood",amt:res.wood}
+        return{res:"wood",amt:res.wood*boost.wood*game.dragon.buffs.wood}
     if(res.stone!=0)
-        return{res:"stone",amt:res.stone}
+        return{res:"stone",amt:res.stone*boost.stone*game.dragon.buffs.stone}
     if(res.fish!=0)
-        return{res:"fish",amt:res.fish}
+        return{res:"fish",amt:res.fish*boost.fish*game.dragon.buffs.fish}
     return null
 }
 
@@ -98,9 +101,9 @@ export function getInstantaneousProd(game:game){
         people+=prod.people
         guards+=prod.guards        
     }
-    money*=boost.money
-    people*=boost.people
-    guards*=boost.guards
+    money*=boost.money*game.dragon.buffs.money
+    people*=boost.people*game.dragon.buffs.people
+    guards*=boost.guards*game.dragon.buffs.guards
     return{money,people,guards}
 }
 
@@ -115,8 +118,8 @@ export function getInstantaneousRes(game:game){
         stone+=res.stone
         fish+=res.fish
     }
-    wood*=boost.wood
-    stone*=boost.stone
-    fish*=boost.fish    
+    wood*=boost.wood*game.dragon.buffs.wood
+    stone*=boost.stone*game.dragon.buffs.stone
+    fish*=boost.fish*game.dragon.buffs.fish
     return{wood,stone,fish}
 }

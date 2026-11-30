@@ -1,4 +1,4 @@
-export type dragonGrowth = "egg"|"hatchling"|"baby"|"young"|"adult"
+export type dragonGrowth = "egg"|"hatchling"|"young"|"adult"
 
 export interface dragon{
     growth: dragonGrowth,
@@ -41,5 +41,71 @@ export const egg: dragon = {
         wood: 0.85,
         stone: 0.85,
         fish: 0.75
+    }
+}
+
+export const hatchling: dragon = {
+    growth: "hatchling",
+    level: 2,
+    size: 2,
+    needs: {
+        wood: 100,
+        stone: 100,
+        fish: 100,
+        money: 1000,
+        guards: 100,
+        people: 250
+    },
+    buffs: {
+        money: 0.9,
+        people: 0.95,
+        guards: 0.95,
+        wood: 0.7,
+        stone: 0.9,
+        fish: 0.7
+    }
+}
+
+export const young: dragon = {
+    growth: "young",
+    level: 3,
+    size: 3,
+    needs: {
+        wood: 250,
+        stone: 250,
+        fish: 250,
+        money: 10000,
+        guards: 500,
+        people: 1000
+    },
+    buffs: {
+        money: 1.05,
+        people: 0.95,
+        guards: 0.95,
+        wood: 0.9,
+        stone: 0.9,
+        fish: 0.9
+    }
+}
+
+export const adult: dragon = {
+    growth: "adult",
+    level: 4,
+    size: 4,
+    needs: {
+        wood: 1000,
+        stone: 1000,
+        fish: 1000,
+        money: 100000,
+        guards: 1000,
+        people: 2500
+    },
+    buffs: {
+        money: 1.4,
+        people: 1.2,
+        guards: 1.2,
+        wood: 1.1,
+        stone: 1.1,
+        fish: 1.05
     }
 }

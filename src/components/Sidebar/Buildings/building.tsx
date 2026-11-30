@@ -22,7 +22,8 @@ export function Buildings({ game, selected, build, panelPos }: building) {
             <h2>Buildings</h2>
             {!selected && <p className="warning">Select an empty plains tile first!</p>}
             {selected && !selected.unlocked && <p className="warning">Select an unlocked empty plains tile first!</p>}
-            {buildTypes.map(type => {
+            {selected && selected.building && <p className="warning">Select an unlocked empty plains tile with no buildings on it!</p>}
+            {tile && buildTypes.map(type => {
                 const cost = getBuildCost(type, game)
                 if (!cost)
                     return null

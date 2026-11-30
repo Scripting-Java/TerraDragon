@@ -3,6 +3,8 @@ import plains from "../../assets/PlainsTile.png"
 import lake from "../../assets/Lake.png"
 import mountain from "../../assets/Mountain.png"
 import forest from "../../assets/Forest.png"
+import statue from "../../assets/Statue.png"
+import relic from "../../assets/Relic.png"
 import "./map.css"
 
 interface map {
@@ -23,6 +25,12 @@ function getTileImg(tile:Tile){
             return lake
         if(tile.resource==="mountain")
             return mountain
+    }
+    if(tile.type==="boost"){
+        if(tile.boost==="relic")
+            return relic
+        if(tile.boost==="statue")
+            return statue
     }
 }
 
